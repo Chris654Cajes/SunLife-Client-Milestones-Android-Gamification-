@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SunLife Client Milestones</string>
+    <string name="add_client">Add Client</string>
+    <string name="edit_client">Edit Client</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="search_hint">Search by name, contact, email…</string>
+    <string name="no_clients">No clients found.\nTap + to add your first client!</string>
+    <string name="copy_email">Copy Email</string>
+    <string name="copy_contact">Copy Contact</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="clients">Clients</string>
+    <string name="milestones">Milestones</string>
+    <string name="total_points">Total Points</string>
+    <string name="your_level">Your Level</string>
+    <string name="daily_streak">Daily Streak</string>
+</resources>

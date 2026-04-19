@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ─── HEADER ─── -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="28dp">
+
+            <ImageButton
+                android:id="@+id/btnDetailBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@android:drawable/ic_menu_revert"
+                android:background="@drawable/bg_icon_btn"
+                app:tint="@color/on_primary"
+                android:padding="8dp"
+                android:contentDescription="Back"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true" />
+
+            <TextView
+                android:id="@+id/tvDetailStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🆕"
+                android:textSize="36sp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true" />
+
+            <TextView
+                android:id="@+id/tvDetailName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Client Name"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_primary"
+                android:fontFamily="sans-serif-black"
+                android:layout_below="@id/btnDetailBack"
+                android:layout_alignParentStart="true"
+                android:layout_marginTop="10dp"
+                android:layout_toStartOf="@id/tvDetailStatusBadge" />
+
+            <TextView
+                android:id="@+id/tvDetailStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Newly Added"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_primary"
+                android:background="@drawable/bg_status_chip"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:layout_below="@id/tvDetailName"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetailPoints"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⭐ 0 pts"
+                android:textSize="13sp"
+                android:textColor="@color/on_primary"
+                android:alpha="0.80"
+                android:layout_below="@id/tvDetailName"
+                android:layout_marginTop="8dp"
+                android:layout_toEndOf="@id/tvDetailStatus"
+                android:layout_marginStart="10dp"
+                android:fontFamily="sans-serif-medium" />
+
+        </RelativeLayout>
+
+        <!-- ─── CONTENT SCROLL ─── -->
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Contact Info Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-16dp"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="5dp"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📞  CONTACT INFO"
+                            style="@style/SectionHeader"
+                            android:layout_marginBottom="14dp" />
+
+                        <!-- Contact Number Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="12dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Contact Number"
+                                    android:textSize="11sp"
+                                    android:textColor="@color/text_secondary"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:layout_marginBottom="3dp" />
+
+                                <TextView
+                                    android:id="@+id/tvDetailContact"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+63 9XX XXX XXXX"
+                                    android:textSize="16sp"
+                                    android:textColor="@color/text_primary"
+                                    android:fontFamily="sans-serif-medium" />
+
+                            </LinearLayout>
+
+                            <ImageButton
+                                android:id="@+id/btnDetailCopyContact"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:src="@android:drawable/ic_menu_send"
+                                android:background="@drawable/bg_copy_btn"
+                                android:contentDescription="Copy Contact"
+                                app:tint="@color/primary_dark"
+                                android:padding="10dp" />
+
+                        </LinearLayout>
+
+                        <!-- Divider -->
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/divider"
+                            android:layout_marginBottom="12dp" />
+
+                        <!-- Email Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Email Address"
+                                    android:textSize="11sp"
+                                    android:textColor="@color/text_secondary"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:layout_marginBottom="3dp" />
+
+                                <TextView
+                                    android:id="@+id/tvDetailEmail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="email@example.com"
+                                    android:textSize="16sp"
+                                    android:textColor="@color/text_primary"
+                                    android:fontFamily="sans-serif-medium" />
+
+                            </LinearLayout>
+
+                            <ImageButton
+                                android:id="@+id/btnDetailCopyEmail"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:src="@android:drawable/ic_dialog_email"
+                                android:background="@drawable/bg_copy_btn"
+                                android:contentDescription="Copy Email"
+                                app:tint="@color/primary_dark"
+                                android:padding="10dp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Appointment Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📅  APPOINTMENT"
+                            style="@style/SectionHeader"
+                            android:layout_marginBottom="10dp" />
+
+                        <TextView
+                            android:id="@+id/tvDetailAppointment"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No appointment set"
+                            android:textSize="15sp"
+                            android:textColor="@color/text_primary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Notes Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📝  NOTES"
+                            style="@style/SectionHeader"
+                            android:layout_marginBottom="10dp" />
+
+                        <TextView
+                            android:id="@+id/tvDetailNotes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No notes"
+                            android:textSize="14sp"
+                            android:textColor="@color/text_primary"
+                            android:lineSpacingMultiplier="1.4" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Meta Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/surface">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:id="@+id/tvDetailCreatedAt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Added: —"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <!-- Action Buttons -->
+                <Button
+                    android:id="@+id/btnDetailEdit"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="✏️  Edit Client"
+                    android:textSize="15sp"
+                    android:textColor="@color/on_primary"
+                    android:backgroundTint="@color/primary"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp"
+                    app:cornerRadius="14dp" />
+
+                <Button
+                    android:id="@+id/btnDetailDelete"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="🗑  Delete Client"
+                    android:textSize="15sp"
+                    android:textColor="#F44336"
+                    android:backgroundTint="@android:color/transparent"
+                    android:layout_marginBottom="4dp"
+                    app:strokeColor="#F44336"
+                    app:strokeWidth="1.5dp"
+                    app:cornerRadius="14dp"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

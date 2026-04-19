@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#fcba03</color>
+    <color name="primary_dark">#e0a500</color>
+    <color name="primary_light">#ffd966</color>
+    <color name="primary_very_light">#fff8e1</color>
+    <color name="on_primary">#1a1a1a</color>
+    <color name="background">#FAFAFA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1C1C1E</color>
+    <color name="text_secondary">#6B6B6B</color>
+    <color name="text_hint">#AEAEB2</color>
+    <color name="divider">#F0F0F0</color>
+    <color name="shadow">#1A000000</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="status_new">#2196F3</color>
+    <color name="status_pending">#FF9800</color>
+    <color name="status_closed">#4CAF50</color>
+    <color name="status_presented">#9C27B0</color>
+    <color name="status_rejected">#F44336</color>
+
+    <color name="status_new_bg">#E3F2FD</color>
+    <color name="status_pending_bg">#FFF3E0</color>
+    <color name="status_closed_bg">#E8F5E9</color>
+    <color name="status_presented_bg">#F3E5F5</color>
+    <color name="status_rejected_bg">#FFEBEE</color>
+
+    <!-- Gamification -->
+    <color name="gold">#FFD700</color>
+    <color name="silver">#C0C0C0</color>
+    <color name="bronze">#CD7F32</color>
+    <color name="streak_color">#FF6B35</color>
+    <color name="points_color">#fcba03</color>
+</resources>
