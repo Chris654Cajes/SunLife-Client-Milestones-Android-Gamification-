@@ -338,6 +338,18 @@
                     app:cornerRadius="14dp" />
 
                 <Button
+                    android:id="@+id/btnDetailReject"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="Reject Client (+150 pts)"
+                    android:textSize="15sp"
+                    android:textColor="@color/on_primary"
+                    android:backgroundTint="#FF9800"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp"
+                    app:cornerRadius="14dp" />
+
+                <Button
                     android:id="@+id/btnDetailDelete"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"

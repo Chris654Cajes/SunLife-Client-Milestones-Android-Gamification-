@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -31,6 +32,7 @@ class ClientDetailActivity : AppCompatActivity() {
     private lateinit var tvPoints: TextView
     private lateinit var tvCreatedAt: TextView
     private lateinit var btnEdit: Button
+    private lateinit var btnReject: Button
     private lateinit var btnDelete: Button
     private lateinit var btnCopyEmail: ImageButton
     private lateinit var btnCopyContact: ImageButton
@@ -63,6 +65,7 @@ class ClientDetailActivity : AppCompatActivity() {
         tvPoints = findViewById(R.id.tvDetailPoints)
         tvCreatedAt = findViewById(R.id.tvDetailCreatedAt)
         btnEdit = findViewById(R.id.btnDetailEdit)
+        btnReject = findViewById(R.id.btnDetailReject)
         btnDelete = findViewById(R.id.btnDetailDelete)
         btnCopyEmail = findViewById(R.id.btnDetailCopyEmail)
         btnCopyContact = findViewById(R.id.btnDetailCopyContact)
@@ -77,6 +80,31 @@ class ClientDetailActivity : AppCompatActivity() {
             val intent = Intent(this, AddEditClientActivity::class.java)
             intent.putExtra(AddEditClientActivity.EXTRA_CLIENT_ID, clientId)
             startActivity(intent)
+        }
+
+        btnReject.setOnClickListener {
+            client?.let { c ->
+                if (c.status == ClientStatus.REJECTED) {
+                    Toast.makeText(this, "Client is already rejected", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                
+                AlertDialog.Builder(this)
+                    .setTitle("Reject Client")
+                    .setMessage("Are you sure you want to reject ${c.name}? This will award 150 points and cannot be undone.")
+                    .setPositiveButton("Reject") { _, _ ->
+                        val updatedClient = c.copy(status = ClientStatus.REJECTED)
+                        db.updateClient(updatedClient)
+                        
+                        // Record gamification action
+                        com.sunlife.clientmilestones.util.GamificationManager.recordAction(this)
+                        
+                        Toast.makeText(this, "Client rejected! +150 points earned!", Toast.LENGTH_LONG).show()
+                        loadClient()
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+            }
         }
 
         btnDelete.setOnClickListener {
@@ -132,6 +160,9 @@ class ClientDetailActivity : AppCompatActivity() {
             else -> getColor(R.color.primary)
         }
         tvStatus.setTextColor(statusColor)
+        
+        // Hide Reject button if already rejected
+        btnReject.visibility = if (c.status == ClientStatus.REJECTED) View.GONE else View.VISIBLE
     }
 
     private fun statusEmoji(status: String) = when (status) {

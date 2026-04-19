@@ -84,6 +84,18 @@
 
                 </LinearLayout>
 
+                <!-- Points Criteria Button -->
+                <ImageButton
+                    android:id="@+id/btnPointsCriteria"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@android:drawable/ic_menu_info_details"
+                    android:background="@drawable/bg_icon_btn"
+                    android:contentDescription="Points Criteria"
+                    android:padding="6dp"
+                    app:tint="@color/on_primary"
+                    android:layout_marginStart="8dp" />
+
             </LinearLayout>
 
             <!-- Count row -->

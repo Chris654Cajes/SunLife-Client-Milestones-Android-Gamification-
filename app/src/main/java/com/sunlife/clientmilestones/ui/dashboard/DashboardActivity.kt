@@ -2,6 +2,7 @@ package com.sunlife.clientmilestones.ui.dashboard
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -14,6 +15,7 @@ import com.sunlife.clientmilestones.model.ClientStatus
 import com.sunlife.clientmilestones.model.MilestoneData
 import com.sunlife.clientmilestones.ui.clients.AddEditClientActivity
 import com.sunlife.clientmilestones.ui.clients.ClientListActivity
+import com.sunlife.clientmilestones.ui.PointsCriteriaDialog
 import com.sunlife.clientmilestones.util.GamificationManager
 
 class DashboardActivity : AppCompatActivity() {
@@ -38,6 +40,7 @@ class DashboardActivity : AppCompatActivity() {
     private lateinit var milestoneContainer: LinearLayout
     private lateinit var fabAddClient: FloatingActionButton
     private lateinit var btnViewClients: CardView
+    private lateinit var btnPointsCriteria: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,6 +76,7 @@ class DashboardActivity : AppCompatActivity() {
         milestoneContainer = findViewById(R.id.milestoneContainer)
         fabAddClient = findViewById(R.id.fabAddClient)
         btnViewClients = findViewById(R.id.btnViewAllClients)
+        btnPointsCriteria = findViewById(R.id.btnPointsCriteria)
     }
 
     private fun setupClickListeners() {
@@ -81,6 +85,10 @@ class DashboardActivity : AppCompatActivity() {
         }
         btnViewClients.setOnClickListener {
             startActivity(Intent(this, ClientListActivity::class.java))
+        }
+        
+        btnPointsCriteria.setOnClickListener {
+            PointsCriteriaDialog.show(this)
         }
     }
 

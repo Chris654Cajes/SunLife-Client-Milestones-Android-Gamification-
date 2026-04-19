@@ -15,7 +15,8 @@ import com.sunlife.clientmilestones.adapter.ClientAdapter
 import com.sunlife.clientmilestones.database.DatabaseHelper
 import com.sunlife.clientmilestones.model.Client
 import com.sunlife.clientmilestones.model.ClientStatus
-import com.sunlife.clientmilestones.util.CsvExporter
+import com.sunlife.clientmilestones.util.CsvExporterNew
+import com.sunlife.clientmilestones.ui.PointsCriteriaDialog
 
 class ClientListActivity : AppCompatActivity(), ClientAdapter.ClientActionListener {
 
@@ -30,6 +31,7 @@ class ClientListActivity : AppCompatActivity(), ClientAdapter.ClientActionListen
     private lateinit var btnExport: View
     private lateinit var tvClientCount: TextView
     private lateinit var btnBack: View
+    private lateinit var btnPointsCriteria: ImageButton
 
     private var currentQuery = ""
     private var currentStatus = ""
@@ -60,6 +62,7 @@ class ClientListActivity : AppCompatActivity(), ClientAdapter.ClientActionListen
         btnExport = findViewById(R.id.btnExportCsv)
         tvClientCount = findViewById(R.id.tvClientCount)
         btnBack = findViewById(R.id.btnBack)
+        btnPointsCriteria = findViewById(R.id.btnPointsCriteria)
     }
 
     private fun setupSpinner() {
@@ -99,6 +102,9 @@ class ClientListActivity : AppCompatActivity(), ClientAdapter.ClientActionListen
         }
         btnExport.setOnClickListener { exportToCsv() }
         btnBack.setOnClickListener { finish() }
+        btnPointsCriteria.setOnClickListener {
+            PointsCriteriaDialog.show(this)
+        }
     }
 
     private fun loadClients() {
@@ -111,9 +117,9 @@ class ClientListActivity : AppCompatActivity(), ClientAdapter.ClientActionListen
 
     private fun exportToCsv() {
         val clients = db.getAllClients(currentQuery, currentStatus)
-        val uri = CsvExporter.exportClients(this, clients)
-        if (uri != null) {
-            CsvExporter.shareOrSaveCsv(this, uri)
+        val success = CsvExporterNew.exportClients(this, clients)
+        if (success) {
+            Toast.makeText(this, "CSV file saved to Downloads folder", Toast.LENGTH_LONG).show()
         } else {
             Toast.makeText(this, "Export failed. Please try again.", Toast.LENGTH_SHORT).show()
         }

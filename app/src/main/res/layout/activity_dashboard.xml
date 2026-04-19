@@ -58,7 +58,21 @@
                     android:paddingTop="4dp"
                     android:paddingBottom="4dp"
                     android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true" />
+                    android:layout_toStartOf="@id/btnPointsCriteria" />
+
+                <!-- Points Criteria Button -->
+                <ImageButton
+                    android:id="@+id/btnPointsCriteria"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@android:drawable/ic_menu_info_details"
+                    android:background="@drawable/bg_icon_btn"
+                    android:contentDescription="Points Criteria"
+                    android:padding="6dp"
+                    app:tint="@color/on_primary"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginStart="8dp" />
 
                 <!-- Big badge emoji -->
                 <TextView

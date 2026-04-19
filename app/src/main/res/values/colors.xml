@@ -27,6 +27,13 @@
     <color name="status_presented_bg">#F3E5F5</color>
     <color name="status_rejected_bg">#FFEBEE</color>
 
+    <!-- Light Status Colors for Cards -->
+    <color name="status_new_light">#E3F2FD</color>
+    <color name="status_pending_light">#FFF3E0</color>
+    <color name="status_closed_light">#E8F5E9</color>
+    <color name="status_presented_light">#F3E5F5</color>
+    <color name="status_rejected_light">#FFEBEE</color>
+
     <!-- Gamification -->
     <color name="gold">#FFD700</color>
     <color name="silver">#C0C0C0</color>

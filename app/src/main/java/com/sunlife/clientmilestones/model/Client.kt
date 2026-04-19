@@ -28,7 +28,7 @@ object ClientStatus {
         PENDING -> 25
         PRESENTED -> 50
         CLOSED -> 100
-        REJECTED -> 15  // Still earn points for the attempt!
+        REJECTED -> 150  // Bonus points for handling rejection!
         else -> 0
     }
 
